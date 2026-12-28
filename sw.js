@@ -1,11 +1,11 @@
-const CACHE = 'latet-nahagim-8cf984e71697';
+const CACHE = 'latet-nahagim-5b2b0adc504b';
 const SHELL = './index.html';
 const LISTS = 'latet-nahagim-lists', NAMES = './names.enc';
 const ASSETS = [SHELL, './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(freshLists)
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(a => new Request(a, {cache: 'reload'})))).then(freshLists)
     .catch(err => { if (err !== 'no lists') throw err; }).then(() => self.skipWaiting()));
 });
 
