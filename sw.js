@@ -1,7 +1,8 @@
-const CACHE = 'latet-nahagim-5420acd7333e';
+const CACHE = 'latet-nahagim-4d44e300bc93';
 const SHELL = './index.html';
 const LISTS = 'latet-nahagim-lists', NAMES = './names.enc';
-const ASSETS = [SHELL, './manifest.webmanifest',
+const SHEET = './sheet.html';
+const ASSETS = [SHELL, SHEET, './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -38,18 +39,20 @@ self.addEventListener('fetch', e => {
     })());
     return;
   }
+  const sheet = new URL(req.url).pathname === new URL(SHEET, self.location).pathname;
+  const page = sheet ? SHEET : req.mode === 'navigate' ? SHELL : req;
   e.respondWith((async () => {
-    const hit = await caches.match(req.mode === 'navigate' ? SHELL : req);
+    const hit = await caches.match(page);
     if (hit) return hit;
     try {
       const res = await fetch(req);
       if (res && res.ok && res.type === 'basic') {
         const c = await caches.open(CACHE);
-        await c.put(req.mode === 'navigate' ? SHELL : req, res.clone());
+        await c.put(page, res.clone());
       }
       return res;
     } catch (err) {
-      if (req.mode === 'navigate') {
+      if (req.mode === 'navigate' && !sheet) {
         const shell = await caches.match(SHELL);
         if (shell) return shell;
       }
