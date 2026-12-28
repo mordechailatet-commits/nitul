@@ -1,4 +1,4 @@
-const CACHE = 'latet-nahagim-5b2b0adc504b';
+const CACHE = 'latet-nahagim-5420acd7333e';
 const SHELL = './index.html';
 const LISTS = 'latet-nahagim-lists', NAMES = './names.enc';
 const ASSETS = [SHELL, './manifest.webmanifest',
